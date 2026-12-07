@@ -30,6 +30,10 @@
   import_tasks:
     file: radarr.yml
 
+- name: slskd
+  import_tasks:
+    file: slskd.yml
+
 - name: sonarr
   import_tasks:
     file: sonarr.yml

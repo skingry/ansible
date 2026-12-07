@@ -1,0 +1,16 @@
+---
+- name: slskd - pull and configure
+  docker_container:
+    name: slskd
+    image: slskd/slskd:latest
+    pull: true
+    network_mode: container:openvpn-client
+    env:
+      PGID: "65534"
+      PUID: "65534"
+      UMASK: "002"
+      SLSKD_REMOTE_CONFIGURATION: "true"
+    volumes:
+      - /opt/config/slskd:/app:rw
+      - /data:/data:rw
+    restart_policy: always

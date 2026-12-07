@@ -16,4 +16,5 @@
       - /opt/config/explo/.env:/opt/explo/.env:rw
       - /opt/config/explo/config:/opt/explo/config:rw
       - /data/shares/Media/Music:/data:rw
+      - /data/shares/Downloads/complete/music:/slskd:rw
     restart_policy: always
