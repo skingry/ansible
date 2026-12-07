@@ -1,0 +1,19 @@
+---
+- name: explo - pull and configure
+  docker_container:
+    name: explo
+    image: ghcr.io/lumepart/explo:latest
+    pull: true
+    networks:
+      - name: reverse-proxy
+    env:
+      PGID: "65534"
+      PUID: "65534"
+      TZ: "EST"
+      UMASK: "002"
+      WEB_UI: "true"
+    volumes:
+      - /opt/config/explo/.env:/opt/explo/.env:rw
+      - /opt/config/explo/config:/opt/explo/config:rw
+      - /data/shares/Media/Music:/data:rw
+    restart_policy: always

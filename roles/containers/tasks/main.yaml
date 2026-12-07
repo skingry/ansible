@@ -18,6 +18,10 @@
   import_tasks:
     file: lidarr.yml
 
+- name: explo
+  import_tasks:
+    file: explo.yml
+
 - name: qbittorrent
   import_tasks:
     file: qbittorrent.yml

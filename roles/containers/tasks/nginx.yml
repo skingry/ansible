@@ -10,6 +10,7 @@
     networks:
       - name: reverse-proxy
         links:
+          - explo:explo
           - openvpn-client:lidarr
           - openvpn-client:radarr
           - openvpn-client:nzbget
